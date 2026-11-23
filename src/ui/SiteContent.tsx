@@ -10,7 +10,9 @@ export function AboutProfile() {
     <div className="about">
       <div className="avatar" aria-hidden="true">{site.avatar}</div>
       <h2>{site.name}</h2>
-      <p className="muted">{site.role} · {site.location}</p>
+      <p className="muted">
+        {site.role} · {site.location} · <a href={site.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+      </p>
       <p>{site.bio}</p>
       <div className="chips">
         {site.skills.map(skill => <span key={skill} className="chip">{skill}</span>)}

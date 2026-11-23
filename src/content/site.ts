@@ -7,18 +7,24 @@ const identity = {
   name: 'Cian Lien',
   title: 'Cian Lien’s World',
   avatar: '🧑‍💻',
-  skills: ['TypeScript', 'React', 'Three.js', 'Node.js', 'SQL', 'Blender'],
+  githubUrl: 'https://github.com/cian-lien',
+  skills: [
+    'Go', 'gRPC', 'Kafka', 'Redis', 'PostgreSQL',
+    'Eino', 'LangGraph', 'RAG', 'MCP',
+    'React', 'Next.js', 'TypeScript', 'Flutter',
+    'Docker', 'Kubernetes',
+  ],
 }
 
 const profile: Localized<{ role: string; bio: string; location: string }> = {
   'zh-CN': {
-    role: '全栈开发工程师',
-    bio: '前端出身，正在系统地补后端。喜欢做有意思的网页，这里收藏我的作品、文章与生活记录。',
+    role: 'AI 全栈工程师',
+    bio: '我从前端开发起步，现在用 Go 做后端、搭建 AI Agent，也用 React 把 AI 功能做进产品里。这里记录我的作品、文章和日常。',
     location: '广州',
   },
   en: {
-    role: 'Full-stack developer',
-    bio: 'I started in frontend development and am now building a stronger backend foundation. I enjoy making interesting web experiences. This is where I collect my projects, writing, and everyday moments.',
+    role: 'AI full-stack engineer',
+    bio: 'I started in frontend development and now ship AI features across Go services, agent workflows, and React interfaces. Here I share my projects, writing, and everyday life.',
     location: 'Guangzhou',
   },
 }
@@ -76,7 +82,7 @@ interface LinkConfig {
 
 // Most sites prevent embedding, so bookmarks continue to open in a new tab.
 const links: LinkConfig[] = [
-  { id: 'github', name: 'GitHub', icon: '🐙', url: 'https://github.com/' },
+  { id: 'github', name: 'GitHub', icon: '🐙', url: identity.githubUrl },
   { id: 'juejin', name: { 'zh-CN': '掘金', en: 'Juejin' }, icon: '💎', url: 'https://juejin.cn/' },
   { id: 'threejs', name: 'Three.js', icon: '🧊', url: 'https://threejs.org/' },
   { id: 'email', name: { 'zh-CN': '邮箱', en: 'Email' }, icon: '✉️', url: 'mailto:you@example.com' },
