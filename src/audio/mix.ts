@@ -10,11 +10,16 @@ export function selectMix(state:EnvironmentState,space:'indoor'|'outdoor'):MixTa
  if(rain){add(indoor?'rain-window':'rain-roof',w.intensity*.3);add(['qingming','guyu'].includes(state.solarTerm.id)?'rain-spring':'rain-gentle',w.intensity*.32)}
  if(snow)add('wind-strong',.035)
  else{
-  const knots=[0,.19,.24,.30,.70,.76,.81,1],names=['city-night','city-night','dawn-birds','city-birds','city-birds','dusk-birds','city-night','city-night']
+  const nightTrack = 'caoling-crickets'
+  const warmSeason = state.solarTerm.index >= 6 && state.solarTerm.index <= 17
+  const nightGain = warmSeason ? .16 : .13
+  const birdGain = state.season === 'winter' ? .055 : .18
+  const knots=[0,.19,.24,.30,.70,.76,.81,1],names=[nightTrack,nightTrack,'dawn-birds','city-birds','city-birds','dusk-birds',nightTrack,nightTrack]
   const p=state.dayProgress,i=Math.max(0,knots.findIndex((x,j)=>j>0&&x>=p)-1),t=Math.max(0,Math.min(1,(p-knots[i])/(knots[i+1]-knots[i])))
-  for(const [id,weight]of [[names[i],Math.cos(t*Math.PI/2)],[names[i+1],Math.sin(t*Math.PI/2)]] as [string,number][])add(id,weight*(id==='city-night'?.13:state.season==='winter'?.055:.18))
+  for (const [id, weight] of [[names[i], Math.cos(t*Math.PI/2)], [names[i+1], Math.sin(t*Math.PI/2)]] as const) {
+    add(id, weight * (id === nightTrack ? nightGain : birdGain))
+  }
   if(state.phase==='day'){add('city-night',.025);if(state.season==='summer')add('summer-day',.12)}
-  if(state.phase==='night'&&state.solarTerm.index>=6&&state.solarTerm.index<=17)add('summer-night',.10)
  }
  return{layers:layers.slice(0,storm?3:4),cutoff:indoor?1200:snow?1800:18000,outsideGain:indoor?10**(-8/20):1,thunder:storm}
 }

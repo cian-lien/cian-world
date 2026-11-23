@@ -7,8 +7,8 @@ export interface SolarTermTheme {
 }
 const seasonal: Record<Season, Omit<SolarTermTheme, 'id' | 'complete' | 'season' | 'soundThemeId'>> = {
   spring: { treeColor: '#7fa36a', groundColor: '#8fa98a', flowers: [], props: [], particles: ['catkins'], sounds: ['day-country', 'dawn-birds'] },
-  summer: { treeColor: '#728f66', groundColor: '#839576', flowers: [], props: [], particles: ['fireflies'], sounds: ['summer-day', 'summer-night'] },
-  autumn: { treeColor: '#b29b73', groundColor: '#aaa082', flowers: [], props: [], particles: ['leaves'], sounds: ['day-country', 'night-field'] },
+  summer: { treeColor: '#728f66', groundColor: '#839576', flowers: [], props: [], particles: ['fireflies'], sounds: ['summer-day', 'caoling-crickets'] },
+  autumn: { treeColor: '#b29b73', groundColor: '#aaa082', flowers: [], props: [], particles: ['leaves'], sounds: ['day-country', 'caoling-crickets'] },
   winter: { treeColor: '#978c7e', groundColor: '#aaa79c', flowers: [], props: ['bare-branches'], particles: [], sounds: [] },
 }
 const special: Record<string, Partial<SolarTermTheme>> = {

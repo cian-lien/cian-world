@@ -2,7 +2,7 @@ import { expect,it,vi } from 'vitest'
 import { createAudioEngine } from './engine'
 import type { EnvironmentState } from '../env/types'
 import { resolveEnvironment } from '../env/resolve'
-const ids=['dawn-birds','day-country','dusk-birds','night-field','summer-day','summer-night','rain-gentle','rain-spring','rain-window','wind-strong','wind-gale','wind-indoor','thunder-01']
+const ids=['dawn-birds','city-birds','dusk-birds','city-night','summer-day','caoling-crickets','rain-gentle','rain-spring','rain-window','wind-strong','wind-gale','wind-indoor','thunder-01']
 function harness(){
   const live=new Set<{buffer:{id:string}|null}>(),ramps:number[]=[]
   const param=()=>({value:0,cancelScheduledValues(){},setValueAtTime(value:number){this.value=value},linearRampToValueAtTime(){},setValueCurveAtTime(_curve:Float32Array,_time:number,duration:number){ramps.push(duration)}})

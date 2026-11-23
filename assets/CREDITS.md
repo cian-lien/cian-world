@@ -23,9 +23,9 @@
 - 台灯开关（`lamp-switch.m4a`）。[jsbarrett — Desk lamp switch](https://freesound.org/people/jsbarrett/sounds/395125/)
 - 摸猫（`cat-meow.m4a`）。[ZJ-Davis — CatMeow_Small.wav](https://freesound.org/people/ZJ-Davis/sounds/618900/)
 
-## 环境实录（2026-11-08 核对）
+## 环境实录
 
-真实实地录音，自托管；CC0 或署名 CC BY 4.0。无 AI 音频、无合成背景音乐。所有片段经剪辑、循环交叉淡化和响度标准化。 Freesound 使用公开 HQ 试听 MP3；原 WAV 需登录，未绕过登录。城市夜晚使用用户允许的 Paris by night CC0 备选。
+真实实地录音，自托管；CC0 或署名 CC BY 4.0。无 AI 音频、无合成背景音乐。所有片段经剪辑、循环交叉淡化和响度标准化。 Freesound 使用公开 HQ 试听 MP3；原 WAV 需登录，未绕过登录。
 
 ### dusk-birds
 
@@ -42,10 +42,10 @@
 - 名称：DeepSummerInsectsJune.wav；作者：kvgarlic；[来源](https://freesound.org/people/kvgarlic/sounds/161980)；授权：CC0；用途：summer-day。
 - 输入：Public HQ preview MP3; original WAV requires login。剪辑 10–72s；首尾等功率交叉 2s；目标 -26 LUFS，AAC 立体声96kbps。
 
-### summer-night
+### caoling-crickets
 
-- 名称：Night Ambience 01 - Aug 2 2013 - Back Yard；作者：rgbrobot；[来源](https://freesound.org/people/rgbrobot/sounds/195969/)；授权：CC0；用途：summer-night。
-- 输入：Public HQ preview MP3; original WAV requires login。剪辑 10–72s；首尾等功率交叉 2s；目标 -26 LUFS，AAC 立体声96kbps。
+- 名称：Caoling Historic Trail top, Taiwan；作者：madamdata；[来源](https://freesound.org/people/madamdata/sounds/860189/)；授权：CC0；用途：caoling-crickets。
+- 输入：Public HQ preview MP3; original WAV requires login。剪辑 4–96s；首尾等功率交叉 2s；目标 -26 LUFS，AAC 立体声96kbps。
 
 ### wind-strong
 

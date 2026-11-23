@@ -56,20 +56,20 @@
       "crossfade": 2
     },
     {
-      "id": "summer-night",
-      "file": "summer-night.m4a",
+      "id": "caoling-crickets",
+      "file": "caoling-crickets.m4a",
       "role": "loop",
-      "duration": 60,
+      "duration": 90,
       "loopStart": 0,
-      "loopEnd": 60,
+      "loopEnd": 90,
       "defaultGain": 0.3,
-      "sourceId": "summer-night",
-      "bytes": 741322,
-      "sourceLufs": -36.76,
+      "sourceId": "caoling-crickets",
+      "bytes": 1116238,
+      "sourceLufs": -31.38,
       "targetLufs": -26,
       "sourceTrim": {
-        "start": 10,
-        "end": 72
+        "start": 4,
+        "end": 96
       },
       "crossfade": 2
     },

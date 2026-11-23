@@ -12,10 +12,9 @@ it('selects at most four steady layers, reserves thunder and applies wind thresh
   expect(storm.cutoff).toBe(1200)
   expect(storm.outsideGain).toBeCloseTo(10**(-8/20))
 })
-it('never manufactures rain from a term, silences winter night insects and snow birds', () => {
+it('only plays rain for wet weather and keeps birds and insects out of the snow mix', () => {
   expect(selectMix(state('clear','qingming'),'outdoor').layers.some(x=>x.id.startsWith('rain'))).toBe(false)
   expect(selectMix(state('rain','qingming'),'outdoor').layers.some(x=>x.id==='rain-spring')).toBe(true)
-  expect(selectMix(state('clear','dongzhi','23:00'),'outdoor').layers.some(x=>x.id==='summer-night'||x.id==='night-field'||x.id.includes('birds'))).toBe(false)
   expect(selectMix(state('snow'),'outdoor').layers.every(x=>x.id.startsWith('wind'))).toBe(true)
   expect(selectMix(state(),'outdoor').layers.some(x=>x.id==='summer-day')).toBe(true)
 })
@@ -25,11 +24,12 @@ it('coalesces a recording requested by both weather and season into one layer',(
   expect(new Set(mix.layers.map(x=>x.id)).size).toBe(mix.layers.length)
   expect(mix.layers.find(x=>x.id==='wind-strong')!.gain).toBeGreaterThan(.25)
 })
-it('uses a city bed all year, warm-season insects only, and metal-roof rain outdoors',()=>{
- const night=state('clear','dongzhi','23:00')
- expect(selectMix(night,'outdoor').layers.some(x=>x.id==='city-night')).toBe(true)
- expect(selectMix(night,'outdoor').layers.some(x=>x.id==='summer-night')).toBe(false)
- expect(selectMix(state('clear','xiazhi','23:00'),'outdoor').layers.some(x=>x.id==='summer-night')).toBe(true)
+it('uses the Caoling recording alone on clear nights and keeps daytime and rain layers',()=>{
+ for (const term of ['dongzhi', 'xiazhi']) {
+   const night = selectMix(state('clear', term, '23:00'), 'outdoor')
+   expect(night.layers.map(layer => layer.id)).toEqual(['caoling-crickets'])
+ }
+ expect(selectMix(state(),'outdoor').layers.some(x=>x.id==='caoling-crickets')).toBe(false)
  expect(selectMix(state(),'outdoor').layers.some(x=>x.id==='city-birds')).toBe(true)
  expect(selectMix(state('rain'),'outdoor').layers.some(x=>x.id==='rain-roof')).toBe(true)
  expect(selectMix(state('rain'),'indoor').layers.some(x=>x.id==='rain-window')).toBe(true)

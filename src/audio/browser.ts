@@ -9,7 +9,7 @@ let roomMode:RoomMode='day'
 const indoorMix={outsideGain:.9,thunder:false}
 const roomMix:Record<RoomMode,MixTarget>={
   day:{...indoorMix,cutoff:4600,layers:[{id:'city-birds',gain:1}]},
-  night:{...indoorMix,cutoff:3200,layers:[{id:'city-night',gain:.8}]},
+  night:{...indoorMix,cutoff:6000,layers:[{id:'caoling-crickets',gain:.8}]},
 }
 const effects={computer:'computer-mouse',diary:'diary-open',page:'diary-page-turn',lamp:'lamp-switch',cat:'cat-meow'}
 export function setAudioRoomMode(mode:RoomMode){

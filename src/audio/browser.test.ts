@@ -32,6 +32,6 @@ it('uses the latest room mode on unlock and replaces the sole background layer o
     await loading
     h.browser.setAudioRoomMode('day')
     expect(h.audio.updateMix.mock.calls.map(([mix])=>mix.layers.map(({id}:{id:string})=>id)))
-      .toEqual([['city-night'],['city-birds']])
+      .toEqual([['caoling-crickets'],['city-birds']])
   } finally { stop() }
 })
