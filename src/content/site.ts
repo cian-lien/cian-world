@@ -1,4 +1,9 @@
 import { defaultLocale, type Locale } from '../i18n/locale'
+import candlexCover from './project-covers/candlex.webp'
+import worldCover from './project-covers/cian-world.webp'
+import matrixCover from './project-covers/matrix.webp'
+import resumeCover from './project-covers/resume-ai-builder.webp'
+import live2dCover from './project-covers/web-live2d-previewer.webp'
 
 type Localized<T> = Record<Locale, T>
 
@@ -31,11 +36,11 @@ const profile: Localized<{ role: string; bio: string; location: string }> = {
 
 interface ProjectConfig {
   id: string
-  name: string | Localized<string>
+  name: string
   desc: Localized<string>
   tech: string[]
   url: string
-  sample?: boolean
+  cover: string
 }
 
 const projects: ProjectConfig[] = [
@@ -43,33 +48,56 @@ const projects: ProjectConfig[] = [
     id: 'world',
     name: identity.title,
     desc: {
-      'zh-CN': '从一间 3D 房间开始的个人世界，展示我的作品、个人介绍与文章。',
-      en: 'A personal world that starts in a 3D room, showcasing my projects, profile, and writing.',
+      'zh-CN': '一个可探索的 3D 个人博客。打开电脑看作品，翻开日记读文章，看房间光线随时间变化。',
+      en: 'An interactive 3D blog. Open the computer to browse my work, read the diary, and watch the room change with the time of day.',
     },
     tech: ['R3F', 'Three.js', 'Blender', 'Markdown'],
     url: 'https://github.com/cian-lien/cian-world',
+    cover: worldCover,
   },
   {
-    id: 'example-b',
-    sample: true,
-    name: { 'zh-CN': '示例项目 B', en: 'Example project B' },
+    id: 'resume-ai-builder',
+    name: 'Resume AI Builder',
     desc: {
-      'zh-CN': '在这里写一句话介绍你的项目，比如它解决了什么问题。',
-      en: 'Add a short introduction to your project here, such as the problem it solves.',
+      'zh-CN': '用 Vue 构建的 AI 辅助简历编辑器，帮助整理简历内容和打磨措辞。',
+      en: 'An AI-assisted résumé editor built with Vue for organizing content and refining wording.',
     },
-    tech: ['Node.js', 'PostgreSQL'],
-    url: 'https://github.com/',
+    tech: ['Vue', 'TypeScript'],
+    url: 'https://github.com/cian-lien/resume-ai-builder',
+    cover: resumeCover,
   },
   {
-    id: 'example-c',
-    sample: true,
-    name: { 'zh-CN': '示例项目 C', en: 'Example project C' },
+    id: 'candlex',
+    name: 'CandleX',
     desc: {
-      'zh-CN': '可以放公司项目的脱敏版介绍，或者自己的练手项目。',
-      en: 'Share a sanitized overview of a work project or a personal learning project.',
+      'zh-CN': 'Flutter 金融图表组件，支持 K 线、分时和深度图，以及缩放、十字线和技术指标。',
+      en: 'A Flutter chart component with candlestick, intraday, and depth views, plus zoom, crosshairs, and technical indicators.',
     },
-    tech: ['Vue', 'Express'],
-    url: '',
+    tech: ['Flutter', 'Dart'],
+    url: 'https://github.com/cian-lien/candlex',
+    cover: candlexCover,
+  },
+  {
+    id: 'matrix',
+    name: 'matrix',
+    desc: {
+      'zh-CN': '用 Rust 编写的前端脚手架。通过命令行交互选择框架和模板，生成项目目录。',
+      en: 'A frontend scaffolding CLI written in Rust. Pick a framework and template at the prompt to create a starter project.',
+    },
+    tech: ['Rust', 'Clap'],
+    url: 'https://github.com/cian-lien/matrix',
+    cover: matrixCover,
+  },
+  {
+    id: 'web-live2d-previewer',
+    name: 'Live2D Web Previewer',
+    desc: {
+      'zh-CN': '在浏览器里预览 Live2D 模型，可以测试视线跟随、切换表情和播放动作。',
+      en: 'Preview Live2D models in your browser and try cursor tracking, expression switching, and motion playback.',
+    },
+    tech: ['Next.js', 'PixiJS', 'Live2D'],
+    url: 'https://github.com/cian-lien/web-live2d-previewer',
+    cover: live2dCover,
   },
 ]
 
@@ -94,7 +122,7 @@ export function getSite(locale: Locale) {
   return {
     ...identity,
     ...profile[locale],
-    projects: projects.map(project => ({ ...project, name: localize(project.name, locale), desc: project.desc[locale] })),
+    projects: projects.map(project => ({ ...project, desc: project.desc[locale] })),
     links: links.map(link => ({ ...link, name: localize(link.name, locale) })),
   }
 }

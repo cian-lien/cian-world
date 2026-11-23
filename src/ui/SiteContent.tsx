@@ -21,25 +21,23 @@ export function AboutProfile() {
   )
 }
 
-export function ProjectList({ showSamples = false }: { showSamples?: boolean }) {
-  const { t } = useTranslation()
-  const site = getSite(useLocale())
-  const projects = site.projects.filter(project => showSamples || !project.sample)
+export function ProjectList() {
+  const { projects } = getSite(useLocale())
 
   return (
     <div className="projects">
-      {projects.map(project => (
-        <article key={project.id} className="card">
-          <div className="card-head">
-            <h2>{project.name}</h2>
-            {project.url && <a href={project.url} target="_blank" rel="noreferrer"
-              aria-label={`${project.name} · ${t('desktop.view')}`}>{t('desktop.view')}</a>}
+      {projects.map((project, index) => (
+        <a key={project.id} className="project-card" href={project.url} target="_blank" rel="noreferrer"
+          aria-label={`GitHub · ${project.name}`}>
+          <img className="project-cover" src={project.cover} alt={project.name} width={1200} height={800}
+            decoding="async" loading={index === 0 ? 'eager' : 'lazy'} />
+          <div className="project-details">
+            <p>{project.desc}</p>
+            <div className="chips">
+              {project.tech.map(tech => <span key={tech} className="chip">{tech}</span>)}
+            </div>
           </div>
-          <p>{project.desc}</p>
-          <div className="chips">
-            {project.tech.map(tech => <span key={tech} className="chip">{tech}</span>)}
-          </div>
-        </article>
+        </a>
       ))}
     </div>
   )
@@ -52,7 +50,7 @@ export function SiteContent({ view }: { view: 'about' | 'projects' }) {
   useEffect(() => { document.title = `${title} · ${site.title}` }, [title, site.title])
 
   return (
-    <ContentDialog title={title} pageKey={view}>
+    <ContentDialog title={title} pageKey={view} className={view === 'projects' ? 'projects-dialog' : undefined}>
       <div className="site-content page">
         {view === 'about' ? <AboutProfile /> : <ProjectList />}
       </div>

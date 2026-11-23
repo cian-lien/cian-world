@@ -3,10 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { navigate } from '../route'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
-export function ContentDialog({ title, pageKey, wide = false, children }: {
+export function ContentDialog({ title, pageKey, wide = false, className, children }: {
   title: string
   pageKey: string
   wide?: boolean
+  className?: string
   children: ReactNode
 }) {
   const { t } = useTranslation()
@@ -28,7 +29,8 @@ export function ContentDialog({ title, pageKey, wide = false, children }: {
   }, [pageKey, titleId])
 
   return (
-    <dialog ref={ref} data-overlay className="content-dialog" data-wide={wide} aria-labelledby={titleId}
+    <dialog ref={ref} data-overlay className={className ? `content-dialog ${className}` : 'content-dialog'}
+      data-wide={wide} aria-labelledby={titleId}
       onClose={event => { if (!event.currentTarget.open) navigate('/') }}
       onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}>
       <header className="content-header">

@@ -30,7 +30,7 @@ export const zhCN = {
   },
   desktop: {
     about: '关于我.txt', projects: '我的项目', browser: '浏览器', terminal: '终端', blog: '日记本',
-    close: '关闭', leave: '离开电脑', view: '查看 ↗',
+    close: '关闭', leave: '离开电脑',
     bookmarks: '书签会在新标签页打开（大多数网站禁止被嵌入到别的页面里）。', terminalInput: '终端命令',
   },
   terminal: {
@@ -75,7 +75,7 @@ export const en = {
   },
   desktop: {
     about: 'About me.txt', projects: 'My projects', browser: 'Browser', terminal: 'Terminal', blog: 'Diary',
-    close: 'Close', leave: 'Leave computer', view: 'View ↗',
+    close: 'Close', leave: 'Leave computer',
     bookmarks: 'Bookmarks open in a new tab (most websites do not allow embedding).', terminalInput: 'Terminal command',
   },
   terminal: {

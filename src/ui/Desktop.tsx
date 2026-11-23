@@ -97,7 +97,7 @@ export function Desktop({ active }: { active: boolean }) {
           onMove={(x, y) => move(w.id, x, y)}
         >
           {w.id === 'about' && <AboutProfile />}
-          {w.id === 'projects' && <ProjectList showSamples />}
+          {w.id === 'projects' && <ProjectList />}
           {w.id === 'browser' && <BrowserApp />}
           {w.id === 'terminal' && <TerminalApp />}
         </Window>

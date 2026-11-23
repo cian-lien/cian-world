@@ -7,7 +7,10 @@ describe('localized profile and projects', () => {
     const english = getSite('en')
     expect(chinese.role).toBe('AI 全栈工程师')
     expect(english.role).toBe('AI full-stack engineer')
-    expect(english.projects.find(project => project.id === 'example-b')?.name).toBe('Example project B')
+    const englishCandleX = english.projects.find(project => project.id === 'candlex')
+    const chineseCandleX = chinese.projects.find(project => project.id === 'candlex')
+    expect(englishCandleX?.desc).toContain('A Flutter chart component')
+    expect(chineseCandleX?.desc).toContain('Flutter 金融图表组件')
     expect(english.links.find(link => link.id === 'email')?.name).toBe('Email')
   })
 
@@ -20,7 +23,9 @@ describe('localized profile and projects', () => {
     expect(english.githubUrl).toBe(chinese.githubUrl)
     expect(chinese.links.find(link => link.id === 'github')?.url).toBe(chinese.githubUrl)
     expect(english.skills).toEqual(chinese.skills)
-    expect(english.projects.map(project => [project.id, project.tech, project.url])).toEqual(chinese.projects.map(project => [project.id, project.tech, project.url]))
+    const projectIdentity = ({ desc, ...project }: typeof english.projects[number]) => project
+    expect(english.projects.map(projectIdentity)).toEqual(chinese.projects.map(projectIdentity))
+    expect(new Set(english.projects.map(project => project.cover)).size).toBe(english.projects.length)
     expect(english.links.map(link => [link.id, link.icon, link.url])).toEqual(chinese.links.map(link => [link.id, link.icon, link.url]))
     expect(new Set(english.projects.map(project => project.id)).size).toBe(english.projects.length)
   })

@@ -271,7 +271,8 @@ a {
     transition-duration: 0s;
   }
 }
-.content-dialog :is(a, button, [tabindex='-1']):focus-visible {
+.content-dialog :is(a, button, [tabindex='-1']):focus-visible,
+.project-card:focus-visible {
   outline: 2px solid var(--ui-ink);
   outline-offset: 2px;
 }
@@ -338,6 +339,10 @@ a {
 }
 .content-dialog[open] { display: flex; flex-direction: column; }
 .content-dialog[data-wide='true'] { width: min(1100px, calc(100% - 32px)); }
+.projects-dialog {
+  width: 70vw;
+  width: 70dvw;
+}
 .content-dialog::backdrop {
   background: #3b2f2f40;
   overflow: hidden;
@@ -361,8 +366,6 @@ a {
   padding: 24px;
 }
 .site-content .about p { line-height: 1.65; }
-.site-content .card p { line-height: 1.6; }
-.site-content .card-head a { padding-block: 8px; }
 
 /* ============ 日记本 ============ */
 .diary-book {
@@ -674,25 +677,35 @@ a {
 }
 .projects {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
 }
-.card {
-  border: 2px solid #3b2f2f;
-  border-radius: 10px;
-  padding: 10px 14px;
-  background: #fff;
-}
-.card p {
-  margin: 6px 0 8px;
-}
-.card-head {
+.project-card {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-  justify-content: space-between;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid var(--ui-ink);
+  border-radius: 12px;
+  background: var(--ui-paper);
+  text-decoration: none;
 }
-.card-head h2 { margin: 0; font-size: 1rem; }
+.project-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  background: var(--ui-accent-soft);
+}
+.project-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-top: 2px solid var(--ui-ink);
+}
+.project-details p { flex: 1; margin: 0; line-height: 1.55; }
 .browser .addr {
   background: #f3ece2;
   border-radius: 999px;
