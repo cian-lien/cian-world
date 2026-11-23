@@ -1,5 +1,5 @@
 import { defaultLocale, type Locale } from '../i18n/locale'
-import candlexCover from './project-covers/candlex.webp'
+import candleAxisCover from './project-covers/candleaxis.webp'
 import worldCover from './project-covers/cian-world.webp'
 import matrixCover from './project-covers/matrix.webp'
 import resumeCover from './project-covers/resume-ai-builder.webp'
@@ -68,14 +68,14 @@ const projects: ProjectConfig[] = [
   },
   {
     id: 'candlex',
-    name: 'CandleX',
+    name: 'CandleAxis',
     desc: {
       'zh-CN': 'Flutter 金融图表组件，支持 K 线、分时和深度图，以及缩放、十字线和技术指标。',
       en: 'A Flutter chart component with candlestick, intraday, and depth views, plus zoom, crosshairs, and technical indicators.',
     },
     tech: ['Flutter', 'Dart'],
-    url: 'https://github.com/cian-lien/candlex',
-    cover: candlexCover,
+    url: 'https://github.com/cian-lien/CandleAxis',
+    cover: candleAxisCover,
   },
   {
     id: 'matrix',
