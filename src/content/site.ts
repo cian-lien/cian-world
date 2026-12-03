@@ -56,14 +56,14 @@ const projects: ProjectConfig[] = [
     cover: worldCover,
   },
   {
-    id: 'resume-ai-builder',
-    name: 'Resume AI Builder',
+    id: 'rung',
+    name: 'Rung',
     desc: {
-      'zh-CN': '用 Vue 构建的 AI 辅助简历编辑器，帮助整理简历内容和打磨措辞。',
-      en: 'An AI-assisted résumé editor built with Vue for organizing content and refining wording.',
+      'zh-CN': '开源求职冲刺全流程工作台，集成实时 A4 简历排版、JD 匹配、AI Diff 审阅、模拟面试与脱敏在线分享。',
+      en: 'An open-source AI career sprint workbench combining live A4 resume typesetting, JD matching, AI diff review, mock interviews, and shareable snapshots.',
     },
-    tech: ['Vue', 'TypeScript'],
-    url: 'https://github.com/cian-lien/resume-ai-builder',
+    tech: ['TypeScript', 'TanStack', 'Hono', 'AI SDK'],
+    url: 'https://github.com/cian-lien/rung',
     cover: resumeCover,
   },
   {
