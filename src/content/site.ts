@@ -1,6 +1,6 @@
 import { defaultLocale, type Locale } from '../i18n/locale'
 import candleAxisCover from './project-covers/candleaxis.webp'
-import worldCover from './project-covers/cian-world.webp'
+import bedroomCover from './project-covers/cian-bedroom.webp'
 import matrixCover from './project-covers/matrix.webp'
 import rungCover from './project-covers/rung.webp'
 import live2dCover from './project-covers/web-live2d-previewer.webp'
@@ -10,7 +10,7 @@ type Localized<T> = Record<Locale, T>
 // 共用身份与技术名称不翻译。描述性内容与对应记录一起维护，项目/书签以 id 标识。
 const identity = {
   name: 'Cian Lien',
-  title: 'Cian Lien’s World',
+  title: 'Cian Lien’s Bedroom',
   avatar: '🧑‍💻',
   githubUrl: 'https://github.com/cian-lien',
   skills: [
@@ -53,7 +53,7 @@ const projects: ProjectConfig[] = [
     },
     tech: ['R3F', 'Three.js', 'Blender', 'Markdown'],
     url: 'https://github.com/cian-lien/cian-world',
-    cover: worldCover,
+    cover: bedroomCover,
   },
   {
     id: 'rung',
